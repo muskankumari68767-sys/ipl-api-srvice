@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IPL API Service</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏏 IPL<span>API</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/api/teams">Teams API</a>
+            <a href="#features">Features</a>
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🟢 LIVE IPL DATA API
+            </div>
+
+            <h1>
+                IPL Statistics
+                <span>Made Simple.</span>
+            </h1>
+
+            <p>
+                Explore IPL teams, head-to-head records, batting statistics
+                and bowling performances through a powerful REST API.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/api/teams" class="btn primary">
+                    Explore Teams →
+                </a>
+
+                <a href="#features" class="btn secondary">
+                    View Features
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="card-top">
+                <span>IPL DATA</span>
+                <span class="live">● LIVE</span>
+            </div>
+
+            <div class="cricket-ball">
+                🏏
+            </div>
+
+            <h3>Cricket Analytics</h3>
+
+            <p>
+                Teams • Players • Matches • Performance
+            </p>
+
+            <div class="stats">
+
+                <div>
+                    <strong>10+</strong>
+                    <small>Teams</small>
+                </div>
+
+                <div>
+                    <strong>1000+</strong>
+                    <small>Matches</small>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <small>Stats</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <p>WHAT YOU CAN DO</p>
+
+        <h2>
+            Everything IPL,
+            <span>One API.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <!-- Team Records -->
+
+        <div class="feature-card">
+
+            <div class="icon">🏆</div>
+
+            <h3>Team Records</h3>
+
+            <p>
+                Get complete team records including
+                matches played, wins, losses, titles
+                and overall performance.
+            </p>
+
+            <a href="/docs#team-record" class="api-link">
+                View API Docs →
+            </a>
+
+        </div>
+
+
+        <!-- Team vs Team -->
+
+        <div class="feature-card">
+
+            <div class="icon">⚔️</div>
+
+            <h3>Team vs Team</h3>
+
+            <p>
+                Compare two IPL teams and explore
+                their complete head-to-head record.
+            </p>
+
+            <a href="/docs#team-vs-team" class="api-link">
+                View API Docs →
+            </a>
+
+        </div>
+
+
+        <!-- Batting -->
+
+        <div class="feature-card">
+
+            <div class="icon">🏏</div>
+
+            <h3>Batting Records</h3>
+
+            <p>
+                Explore runs, average, strike rate,
+                boundaries, centuries and highest scores.
+            </p>
+
+            <a href="/docs#batting" class="api-link">
+                View API Docs →
+            </a>
+
+        </div>
+
+
+        <!-- Bowling -->
+
+        <div class="feature-card">
+
+            <div class="icon">🎯</div>
+
+            <h3>Bowling Records</h3>
+
+            <p>
+                Analyse wickets, economy, average,
+                strike rate and best bowling figures.
+            </p>
+
+            <a href="/docs#bowling" class="api-link">
+                View API Docs →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <section class="api-section">
+
+        <div>
+
+            <p class="small-title">DEVELOPER FRIENDLY</p>
+
+            <h2>
+                Simple APIs.
+                <span>Powerful Data.</span>
+            </h2>
+
+            <p>
+                Build cricket applications, dashboards and analytics
+                projects using simple REST API endpoints.
+            </p>
+
+        </div>
+
+
+        <div class="code-box">
+
+            <div class="code-header">
+                <span>GET</span>
+                <p>/api/teamvteam</p>
+            </div>
+
+            <div class="code-content">
+
+                <span class="purple">?</span>team1=CSK
+                <span class="purple">&</span>team2=MI
+
+                <br><br>
+
+                <span class="green">{
+                    "matchesplayed"</span>: 37,
+
+                <br>
+
+                &nbsp;&nbsp;
+                <span class="green">"won"</span>: 20,
+
+                <br>
+
+                &nbsp;&nbsp;
+                <span class="green">"loss"</span>: 17
+
+                <br>
+
+                <span class="green">}</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div class="logo">
+            🏏 IPL<span>API</span>
+        </div>
+
+        <p>
+            Built with Python • Flask • Pandas
+        </p>
+
+        <p class="copyright">
+            © 2026 IPL API Service
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+

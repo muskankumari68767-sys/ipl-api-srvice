@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IPL API Documentation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🏏 IPL<span>API</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/docs">API Docs</a>
+    </div>
+
+</nav>
+
+
+<section class="docs-hero">
+
+    <p class="small-title">DEVELOPER DOCUMENTATION</p>
+
+    <h1>
+        IPL API
+        <span>Documentation</span>
+    </h1>
+
+    <p>
+        Simple REST APIs for accessing IPL team,
+        batting, bowling and head-to-head statistics.
+    </p>
+
+</section>
+
+
+<main class="docs-container">
+
+
+    <!-- TEAM RECORD -->
+
+    <section class="api-doc" id="team-record">
+
+        <div class="method">
+            GET
+        </div>
+
+        <h2>Team Records</h2>
+
+        <p>
+            Get the overall record of an IPL team including
+            matches played, wins, losses and titles.
+        </p>
+
+        <div class="endpoint">
+
+            <span>
+                /api/team-record?team=MI
+            </span>
+
+            <button onclick="copyText('/api/team-record?team=MI', this)">
+                Copy
+            </button>
+
+        </div>
+
+
+        <h3>Parameter</h3>
+
+        <div class="parameter">
+            <b>team</b>
+            <span>Team name</span>
+        </div>
+
+
+        <h3>Example</h3>
+
+        <div class="response-box">
+
+            <pre>{
+  "MI": {
+    "overall": {
+      "matchesplayed": 250,
+      "won": 140,
+      "loss": 105,
+      "noResult": 5,
+      "title": 5
+    }
+  }
+}</pre>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TEAM VS TEAM -->
+
+    <section class="api-doc" id="team-vs-team">
+
+        <div class="method">
+            GET
+        </div>
+
+        <h2>Team vs Team</h2>
+
+        <p>
+            Compare two IPL teams and get their
+            head-to-head record.
+        </p>
+
+        <div class="endpoint">
+
+            <span>
+                /api/teamvteam?team1=CSK&team2=MI
+            </span>
+
+            <button onclick="copyText('/api/teamvteam?team1=CSK&team2=MI', this)">
+                Copy
+            </button>
+
+        </div>
+
+
+        <h3>Parameters</h3>
+
+        <div class="parameter">
+            <b>team1</b>
+            <span>First team</span>
+        </div>
+
+        <div class="parameter">
+            <b>team2</b>
+            <span>Second team</span>
+        </div>
+
+
+        <h3>Example Response</h3>
+
+        <div class="response-box">
+
+            <pre>{
+  "total_matches": "38",
+  "CSK": "18",
+  "MI": "20",
+  "Draws": "0"
+}</pre>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BATTING -->
+
+    <section class="api-doc" id="batting">
+
+        <div class="method">
+            GET
+        </div>
+
+        <h2>Batting Records</h2>
+
+        <p>
+            Get batting statistics such as runs,
+            average, strike rate, fours, sixes and
+            highest score.
+        </p>
+
+        <div class="endpoint">
+
+            <span>
+                /api/batting-record?batsman=Virat%20Kohli
+            </span>
+
+            <button onclick="copyText('/api/batting-record?batsman=Virat%20Kohli', this)">
+                Copy
+            </button>
+
+        </div>
+
+
+        <h3>Parameter</h3>
+
+        <div class="parameter">
+            <b>batsman</b>
+            <span>Batsman name</span>
+        </div>
+
+
+        <h3>Example Response</h3>
+
+        <div class="response-box">
+
+            <pre>{
+  "Virat Kohli": {
+    "all": {
+      "innings": 240,
+      "runs": 8000,
+      "fours": 700,
+      "sixes": 250,
+      "avg": 38.5,
+      "strikeRate": 130.2
+    }
+  }
+}</pre>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BOWLING -->
+
+    <section class="api-doc" id="bowling">
+
+        <div class="method">
+            GET
+        </div>
+
+        <h2>Bowling Records</h2>
+
+        <p>
+            Get bowling statistics including wickets,
+            economy, average, strike rate and best figures.
+        </p>
+
+        <div class="endpoint">
+
+            <span>
+                /api/bowling-record?bowler=Jasprit%20Bumrah
+            </span>
+
+            <button onclick="copyText('/api/bowling-record?bowler=Jasprit%20Bumrah', this)">
+                Copy
+            </button>
+
+        </div>
+
+
+        <h3>Parameter</h3>
+
+        <div class="parameter">
+            <b>bowler</b>
+            <span>Bowler name</span>
+        </div>
+
+
+        <h3>Example Response</h3>
+
+        <div class="response-box">
+
+            <pre>{
+  "Jasprit Bumrah": {
+    "all": {
+      "innings": 130,
+      "wicket": 165,
+      "economy": 7.2,
+      "average": 24.5,
+      "strikeRate": 20.3
+    }
+  }
+}</pre>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="logo">
+        🏏 IPL<span>API</span>
+    </div>
+
+    <p>
+        Built with Python • Flask • Pandas
+    </p>
+
+    <p>
+        © 2026 IPL API Service
+    </p>
+
+</footer>
+
+
+<script>
+
+function copyText(text, button) {
+
+    const fullURL =
+        window.location.origin + text;
+
+    navigator.clipboard.writeText(fullURL);
+
+    button.innerText = "Copied!";
+
+    setTimeout(function() {
+        button.innerText = "Copy";
+    }, 1500);
+}
+
+</script>
+
+
+</body>
+
+</html>
